@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dashboard : Case-SET / Auto Check Case-Set</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- CSS ของหน้า Case-B -->
+  <link rel="stylesheet" href="caseb-style.css">
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- JS สำหรับสร้างกราฟของหน้า Case-Set -->
+  <script defer src="caseb-chart.js"></script>
+</head>
+<body>
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo-block">
+      <div class="logo">PRO<span>TOOL</span></div>
+      <div class="logo-sub">PROTOOL (THAILAND) Co., Ltd.</div>
+
+      <div class="nav-title">DASHBOARD</div>
+
+      <!-- HOME -->
+      <div class="nav-item active">
+        <div class="nav-icon">
+          <!-- รูป home.png อยู่โฟลเดอร์เดียวกับไฟล์นี้ -->
+          <img src="home.png" alt="Home">
+        </div>
+        HOME
+      </div>
+
+      <!-- ROOM -->
+      <div class="nav-item">
+        <div class="nav-icon">
+          <!-- door.png -->
+          <img src="door.png" alt="Room">
+        </div>
+        ROOM
+      </div>
+
+      <!-- ROOM 2 -->
+      <div class="nav-item">
+        <div class="nav-icon">
+          <!-- door.png -->
+          <img src="door.png" alt="Room 2">
+        </div>
+        ROOM 2
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <!-- แถวบน -->
+    <div class="top-row">
+      <!-- Title / Case name -->
+      <section class="card title-card">
+        <div class="title-icon">
+          <!-- ใช้ชื่อไฟล์ตามที่เห็นใน VS Code -->
+          <img src="case-assembled.png" alt="Case icon">
+        </div>
+        <div>
+          <div class="title-text-main">Auto Check Case - Set</div>
+          <div class="title-text-sub">Dashboard : Case-SET</div>
+          <span class="title-badge">Dashboard - 1</span>
+        </div>
+      </section>
+
+      <!-- Real-Time Updates -->
+      <section class="card realtime-card">
+        <div class="realtime-header">
+          <div class="realtime-title">Real-Time Updates</div>
+          <div class="realtime-icon">
+            <!-- ถ้ามีไอคอน real-time -->
+            <img src="sunny-day.png" alt="Real-time icon">
+          </div>
+        </div>
+        <div>
+          <div class="realtime-row">
+            <span class="realtime-label">Last Date :</span>
+            <span>-- / -- / ----</span>
+          </div>
+          <div class="realtime-row">
+            <span class="realtime-label">Last Time :</span>
+            <span>-- : -- : --</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cpk card -->
+      <section class="card cpk-card">
+        <div>
+          <div class="cpk-title">Process Capability Index (Cpk)</div>
+          <div class="cpk-sub">
+            Overview of process capability for Case-Set (auto check line).
+          </div>
+        </div>
+        <div class="cpk-placeholder">
+          Cpk mini-chart / summary (สามารถใส่กราฟจริงเพิ่มภายหลัง)
+        </div>
+      </section>
+    </div>
+
+    <!-- แถวสอง -->
+    <div class="second-row">
+      <!-- Inspection Data -->
+      <section class="card inspection-card">
+        <div class="section-title">Inspection Data</div>
+        <div class="okng-row">
+          <div class="okng-pill ok-pill">
+            <span>OK</span><span>0</span>
+          </div>
+          <div class="okng-pill ng-pill">
+            <span>NG</span><span>0</span>
+          </div>
+          <div class="okng-pill total-pill">
+            <span>TOTAL</span><span>0</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Total parts / shift -->
+      <section class="shift-row">
+        <!-- Shift Day -->
+        <article class="card shift-card">
+          <div class="shift-top">
+            <div class="shift-title">Total Parts Case-Set</div>
+            <div class="shift-icon">
+              <!-- sun.png -->
+              <img src="sun.png" alt="Shift Day">
+            </div>
+          </div>
+          <div class="shift-main">Shift Day</div>
+          <div class="shift-sub">จำนวนชิ้นงานในกะกลางวัน</div>
+        </article>
+
+        <!-- Shift Night -->
+        <article class="card shift-card">
+          <div class="shift-top">
+            <div class="shift-title">Total Parts Case-Set</div>
+            <div class="shift-icon">
+              <!-- half-moon.png -->
+              <img src="half-moon.png" alt="Shift Night">
+            </div>
+          </div>
+          <div class="shift-main">Shift Night</div>
+          <div class="shift-sub">จำนวนชิ้นงานในกะกลางคืน</div>
+        </article>
+
+        <!-- Shift D/N -->
+        <article class="card shift-card">
+          <div class="shift-top">
+            <div class="shift-title">Total Parts Case-Set</div>
+            <div class="shift-icon">
+              <!-- day-and-night.png -->
+              <img src="day-and-night.png" alt="Shift D/N">
+            </div>
+          </div>
+          <div class="shift-main">Shift D / N</div>
+          <div class="shift-sub">รวมชิ้นงานกะกลางวัน + กลางคืน</div>
+        </article>
+      </section>
+    </div>
+
+    <!-- โซนกราฟด้านล่าง -->
+    <div class="charts-row">
+      <section class="chart-card large">
+        <div class="chart-heading">Inspection Report (Daily)</div>
+        <div class="chart-sub">รายงานจำนวน OK / NG ต่อวัน สำหรับ Case-Set</div>
+        <div class="chart-placeholder">
+          <canvas id="dailyChart"></canvas>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>
